@@ -8,9 +8,19 @@ Skills in the standard [Agent Skills](https://agentskills.io) format (a folder w
 
 ## Install
 
-```bash
-npx skills add zzwwbs/skills --skill agents-md
+Ask your agent, opened in your project folder:
+
+```text
+Install the agents-md skill in this project. First run `node --version`. If Node.js is missing, stop and tell me how to install it; don't install it yourself. Otherwise run `npx -y skills add zzwwbs/skills --skill agents-md -a opencode -y`, then show me .agents/skills/agents-md/SKILL.md and commit the new files.
 ```
+
+Or run it yourself (needs Node.js):
+
+```bash
+npx -y skills add zzwwbs/skills --skill agents-md -a opencode -y
+```
+
+`-a opencode` puts the skill in `.agents/skills/`, which OpenCode, Copilot and Antigravity read; use `-a claude-code` for Claude Code. The `-y` flags skip the questions, which an agent can't answer.
 
 Or copy `skills/agents-md/` into your project's skills folder:
 
