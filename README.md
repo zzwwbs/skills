@@ -6,29 +6,50 @@ Skills in the standard [Agent Skills](https://agentskills.io) format (a folder w
 | --- | --- |
 | [`agents-md`](skills/agents-md/SKILL.md) | Writes or tidies a project's `AGENTS.md`: reads the project, asks you up to five short questions one at a time, shows a short structured draft, and saves only after you say yes |
 
-## Install
+## Install agents-md
 
-Ask your agent, opened in your project folder:
+Installing gives you one folder, `agents-md`, holding one file, `SKILL.md`. Where the folder goes depends on your agent:
+
+| Agent | Project folder | Every project (global) |
+| --- | --- | --- |
+| OpenCode, GitHub Copilot, Antigravity | `.agents/skills/agents-md/` | `~/.agents/skills/agents-md/` |
+| Claude Code | `.claude/skills/agents-md/` | `~/.claude/skills/agents-md/` |
+
+Install it in the project folder unless you want it everywhere. A project install travels with the project, so anyone who opens it gets the same skill. One folder is enough: OpenCode, Copilot and Antigravity all read `.agents/skills/`.
+
+Pick one of three ways. They end in the same place.
+
+### A. Ask your agent
+
+Open your agent in the project folder and paste:
 
 ```text
-Install the agents-md skill in this project. First run `node --version`. If Node.js is missing, stop and tell me how to install it; don't install it yourself. Otherwise run `npx -y skills add zzwwbs/skills --skill agents-md -a opencode -y`, then show me .agents/skills/agents-md/SKILL.md and commit the new files.
+Install the agents-md skill from github.com/zzwwbs/skills into this project, in one folder only. If Node.js is installed (check with `node --version`), run `npx -y skills add zzwwbs/skills --skill agents-md -a opencode -y`. If not, download skills/agents-md/SKILL.md from that repo into .agents/skills/agents-md/SKILL.md. Then show me the file. If this folder is a git repo, commit the new files.
 ```
 
-Or run it yourself (needs Node.js):
+### B. Run the command yourself (needs Node.js)
 
 ```bash
 npx -y skills add zzwwbs/skills --skill agents-md -a opencode -y
 ```
 
-`-a opencode` puts the skill in `.agents/skills/`, which OpenCode, Copilot and Antigravity read; use `-a claude-code` for Claude Code. The `-y` flags skip the questions, which an agent can't answer.
+The `-y` flags skip its questions. This route also writes `skills-lock.json`, so `npx skills update` can fetch a newer version later.
 
-Or copy `skills/agents-md/` into your project's skills folder:
+### C. Copy it by hand (no Node.js needed)
 
-| Agent | Folder |
-| --- | --- |
-| OpenCode, Antigravity | `.agents/skills/` |
-| Claude Code | `.claude/skills/` |
-| GitHub Copilot (VS Code) | `.github/skills/` |
+1. In your project, make the folders `.agents/skills/agents-md/`.
+2. Open [SKILL.md on GitHub](https://github.com/zzwwbs/skills/blob/main/skills/agents-md/SKILL.md), click **Download raw file**, and save it in that folder as `SKILL.md`.
+
+### Claude Code, or every project
+
+- **Claude Code:** in A or B, change `-a opencode` to `-a claude-code`. In A or C, change `.agents` to `.claude`.
+- **Every project:** in A or B, add `-g` to the command. In C, use the folder in your home directory shown in the table.
+
+### Check it worked
+
+- The folder is there and holds `SKILL.md`. Folders starting with a dot may be hidden in Finder or File Explorer; VS Code shows them.
+- Start a new agent session (most agents only look for skills at the start) and ask: "What skills do you have?"
+- Read `SKILL.md`. It is instructions your agent will follow, so check what it asks the agent to do.
 
 ## Use
 
@@ -39,4 +60,3 @@ Use the agents-md skill to create our AGENTS.md.
 Use the agents-md skill to improve our AGENTS.md.
 ```
 
-Read `SKILL.md` before you install any skill: it is instructions your agent will follow.
