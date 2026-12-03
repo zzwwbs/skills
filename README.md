@@ -5,6 +5,7 @@ Skills in the standard [Agent Skills](https://agentskills.io) format (a folder w
 | Skill | What it does |
 | --- | --- |
 | [`agents-md`](skills/agents-md/SKILL.md) | Writes or tidies a project's `AGENTS.md`: reads the project, asks you up to five short questions one at a time, shows a short structured draft, and saves only after you say yes |
+| [`project-plan`](skills/project-plan/SKILL.md) | Turns a project idea into four short planning files, one step at a time: `BRIEF.md`, `PRD.md`, `ARCHITECTURE.md` and `BACKLOG.md` (user stories grouped into milestones). Asks a few questions per step, shows each draft, and saves only after you say yes |
 
 ## Install agents-md
 
@@ -51,6 +52,14 @@ The `-y` flags skip its questions. This route also writes `skills-lock.json`, so
 - Start a new agent session (most agents only look for skills at the start) and ask: "What skills do you have?"
 - Read `SKILL.md`. It is instructions your agent will follow, so check what it asks the agent to do.
 
+## Install project-plan
+
+The same three ways as agents-md: in each command, prompt and folder above, change `agents-md` to `project-plan`. For example:
+
+```bash
+npx -y skills add zzwwbs/skills --skill project-plan -a opencode -y
+```
+
 ## Use
 
 Ask for it by name, no slash needed:
@@ -60,3 +69,7 @@ Use the agents-md skill to create our AGENTS.md.
 Use the agents-md skill to improve our AGENTS.md.
 ```
 
+```text
+Use the project-plan skill. My idea: <one or two sentences>.
+Use the project-plan skill to revise PRD.md.
+```
